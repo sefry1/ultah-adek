@@ -1,0 +1,231 @@
+<!DOCTYPE html>
+<html lang="id">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>A Little Surprise For You</title>
+  <meta name="description" content="A personal birthday surprise made with love." />
+
+  <!-- Google Fonts: Elegant Serif + Modern Sans + Handwritten Accent -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Caveat:wght@500;600&family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400;1,600&family=Plus+Jakarta+Sans:wght@300;400;500;600&display=swap"
+    rel="stylesheet" />
+
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+
+<body>
+  <!-- =========================================================
+       1. BIRTHDAY INTRO (OPENING SCREEN)
+  ========================================================== -->
+  <section id="intro-screen" class="intro-screen" aria-label="Birthday Intro">
+    <canvas id="intro-particles" class="particles-canvas" aria-hidden="true"></canvas>
+
+    <div class="intro-content glass-card">
+      <p class="intro-eyebrow">A Little Surprise For You</p>
+      <h1 class="intro-name" id="intro-name">My Love</h1>
+      <p class="intro-subtitle">Someone special deserves something special.</p>
+
+      <button type="button" id="open-surprise-btn" class="btn-primary">
+        <span>Open Your Surprise</span>
+        <svg class="btn-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75"
+          aria-hidden="true">
+          <path
+            d="M12 21s-7-4.35-9.33-8.36C.87 9.54 2.4 5.5 6.2 4.6A5.2 5.2 0 0 1 12 7.09 5.2 5.2 0 0 1 17.8 4.6c3.8.9 5.33 4.94 3.53 8.04C19 16.65 12 21 12 21z" />
+        </svg>
+      </button>
+    </div>
+  </section>
+
+  <!-- =========================================================
+       FLOATING MUSIC PLAYER
+  ========================================================== -->
+  <aside id="music-player" class="music-player glass-pill" aria-label="Music Player" hidden>
+    <button type="button" id="music-toggle" class="music-btn" aria-label="Play or pause music">
+      <svg id="icon-play" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+        <path d="M8 5.14v14l11-7-11-7z" />
+      </svg>
+      <svg id="icon-pause" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true" hidden>
+        <path d="M6 5h4v14H6zm8 0h4v14h-4z" />
+      </svg>
+    </button>
+
+    <div class="music-info">
+      <div class="music-title-row">
+        <span id="music-title" class="music-title">Our Special Song</span>
+        <div id="music-equalizer" class="equalizer" aria-hidden="true">
+          <span></span><span></span><span></span><span></span>
+        </div>
+      </div>
+      <span id="music-status" class="music-status">Paused</span>
+    </div>
+
+    <div class="music-volume-wrap">
+      <label for="music-volume" class="sr-only">Volume</label>
+      <input type="range" id="music-volume" class="music-volume" min="0" max="1" step="0.05" value="0.6"
+        aria-label="Music volume" />
+    </div>
+
+    <!-- Local HTML5 Audio -->
+    <audio id="bg-audio" loop preload="metadata"></audio>
+    <!-- Hidden YouTube IFrame container (used only if configured) -->
+    <div id="yt-player-container" class="sr-only" aria-hidden="true">
+      <div id="yt-player"></div>
+    </div>
+  </aside>
+
+  <!-- =========================================================
+       MAIN BIRTHDAY EXPERIENCE
+  ========================================================== -->
+  <main id="main-content" class="main-content" hidden>
+    <!-- Floating Petals / Hearts Overlay -->
+    <div id="floating-hearts-layer" class="floating-layer" aria-hidden="true"></div>
+
+    <!-- 2. HERO SECTION -->
+    <section id="hero" class="hero-section section-pad">
+      <div class="container hero-grid">
+        <div class="hero-text reveal">
+          <span class="date-badge" id="hero-date">16 December</span>
+          <p class="hero-eyebrow">Happy Birthday, My Love!</p>
+          <h2 class="hero-name" id="hero-name">My Love</h2>
+          <p class="hero-quote" id="hero-quote">
+            Every day with you feels like a quiet blessing, and today is my favorite day to celebrate your existence.
+          </p>
+          <a href="#gallery" class="btn-secondary">Explore Our Memories</a>
+        </div>
+
+        <div class="hero-photo-wrap reveal">
+          <div class="hero-frame">
+            <img id="hero-photo" src="assets/images/hero.jpg" alt="Foto spesial ulang tahun" loading="eager" />
+            <span class="frame-corner frame-corner-tl" aria-hidden="true"></span>
+            <span class="frame-corner frame-corner-br" aria-hidden="true"></span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 3. PHOTO GALLERY – OUR MEMORIES -->
+    <section id="gallery" class="gallery-section section-pad">
+      <div class="container">
+        <header class="section-header reveal">
+          <p class="section-eyebrow">Captured Moments</p>
+          <h2 class="section-title">Our Memories</h2>
+          <p class="section-desc">Potongan kecil dari cerita kita yang selalu ingin kusimpan.</p>
+        </header>
+
+        <div id="gallery-grid" class="scrapbook-grid">
+          <!-- Populated dynamically from CONFIG.gallery -->
+        </div>
+      </div>
+    </section>
+
+    <!-- 4. LOVE LETTER -->
+    <section id="letter" class="letter-section section-pad">
+      <div class="container">
+        <header class="section-header reveal">
+          <p class="section-eyebrow">From My Heart</p>
+          <h2 class="section-title">A Letter For You</h2>
+          <p class="section-desc">Ketuk amplop di bawah ini untuk membuka suratnya.</p>
+        </header>
+
+        <div class="envelope-stage reveal">
+          <div id="envelope" class="envelope" role="button" tabindex="0" aria-expanded="false"
+            aria-label="Buka surat cinta">
+            <div class="envelope-back"></div>
+            <div class="envelope-letter" id="envelope-letter">
+              <div class="letter-paper">
+                <div class="letter-header">
+                  <span class="letter-stamp" aria-hidden="true">♥</span>
+                </div>
+                <div id="letter-body" class="letter-body">
+                  <!-- Populated dynamically from CONFIG.letter -->
+                </div>
+                <p class="letter-sign" id="letter-sign">Forever yours</p>
+              </div>
+            </div>
+            <div class="envelope-front"></div>
+            <div class="envelope-flap"></div>
+            <span class="envelope-seal" aria-hidden="true">♥</span>
+          </div>
+
+          <button type="button" id="toggle-letter-btn" class="btn-secondary letter-toggle-btn">
+            Open Letter
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- 5. OUR LITTLE MEMORIES (TIMELINE) -->
+    <section id="timeline" class="timeline-section section-pad">
+      <div class="container">
+        <header class="section-header reveal">
+          <p class="section-eyebrow">Our Journey</p>
+          <h2 class="section-title">Our Little Memories</h2>
+          <p class="section-desc">Langkah demi langkah yang membawa kita sampai hari ini.</p>
+        </header>
+
+        <div id="timeline-list" class="timeline-list">
+          <!-- Populated dynamically from CONFIG.timeline -->
+        </div>
+      </div>
+    </section>
+
+    <!-- 6. BIRTHDAY WISHES -->
+    <section id="wishes" class="wishes-section section-pad">
+      <canvas id="petals-canvas" class="petals-canvas" aria-hidden="true"></canvas>
+      <div class="container">
+        <div class="wishes-card glass-card reveal">
+          <p class="section-eyebrow">Birthday Wishes</p>
+          <blockquote class="wishes-quote">
+            “May your days be filled with happiness, your heart with peace, and your life with endless beautiful
+            moments.”
+          </blockquote>
+          <p class="wishes-sub">
+            Semoga setiap langkahmu selalu dimudahkan, hatimu selalu hangat, dan senyummu tak pernah pudar.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- 7. FINAL SURPRISE -->
+    <section id="final-surprise" class="final-section section-pad">
+      <canvas id="burst-canvas" class="burst-canvas" aria-hidden="true"></canvas>
+      <div class="container final-container reveal">
+        <p class="section-eyebrow">One Last Thing...</p>
+        <button type="button" id="final-surprise-btn" class="btn-primary final-btn">
+          Click For Your Surprise
+        </button>
+
+        <div id="final-message-box" class="final-message-box" hidden>
+          <h2 class="final-message">
+            “No matter how many birthdays pass, I hope I can keep celebrating them with you dan doakan dalam waktu cepat
+            aku menghalalkanmu sayang.”
+          </h2>
+          <p class="final-closing">With all my love ❤️</p>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- =========================================================
+       LIGHTBOX MODAL FOR GALLERY
+  ========================================================== -->
+  <div id="lightbox" class="lightbox" role="dialog" aria-modal="true" aria-label="Photo Preview" hidden>
+    <button type="button" id="lightbox-close" class="lightbox-close" aria-label="Close preview">&times;</button>
+    <button type="button" id="lightbox-prev" class="lightbox-nav lightbox-prev"
+      aria-label="Previous photo">&#10094;</button>
+    <figure class="lightbox-figure">
+      <img id="lightbox-img" src="" alt="" />
+      <figcaption id="lightbox-caption" class="lightbox-caption"></figcaption>
+    </figure>
+    <button type="button" id="lightbox-next" class="lightbox-nav lightbox-next"
+      aria-label="Next photo">&#10095;</button>
+  </div>
+
+  <script src="js/script.js"></script>
+</body>
+
+</html>
